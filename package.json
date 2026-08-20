@@ -1,0 +1,21 @@
+{
+  "name": "hubspot-slack-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimal HubSpot webhook to Slack notification service.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.development --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "node scripts/check-source.mjs",
+    "test": "node --test",
+    "build:hubspot:dev": "node --env-file-if-exists=.env.development scripts/build-hubspot-project.mjs development",
+    "build:hubspot:prod": "node --env-file-if-exists=.env.production scripts/build-hubspot-project.mjs production",
+    "deploy:hubspot:dev": "node --env-file-if-exists=.env.development scripts/deploy-hubspot-project.mjs development",
+    "deploy:hubspot:prod": "node --env-file-if-exists=.env.production scripts/deploy-hubspot-project.mjs production",
+    "check": "npm run lint && npm test"
+  }
+}

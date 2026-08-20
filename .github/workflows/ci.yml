@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check source and run tests
+        run: npm run check
+
+      - name: Build both HubSpot project variants
+        env:
+          PUBLIC_BASE_URL: https://ci.example.com
+        run: npm run build:hubspot:dev && npm run build:hubspot:prod
+
+      - name: Verify Docker image builds
+        run: docker build --tag hubspot-slack-example:ci .
